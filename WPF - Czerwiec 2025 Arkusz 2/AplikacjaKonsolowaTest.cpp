@@ -1,45 +1,49 @@
 #include "pch.h"
 #include "CppUnitTest.h"
 #include <string>
-#include "../czerwiec2025-szyfrowanie-konsolowa/czerwiec2025-szyfrowanie-konsolowa.cpp"
+#include "../AplikacjaKonsolowa/AplikacjaKonsolowa.cpp"
 
 using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 
-namespace czerwiec2025szyfrowaniekosnolowatest
+namespace AplikacjaKonsolowaTest
 {
 	TEST_CLASS(czerwiec2025szyfrowaniekosnolowatest)
 	{
 	public:
 		
-		TEST_METHOD(NrTestu1)
+		TEST_METHOD(DanePodstawowe)
 		{
 			SzyfrCezara sc("abc", 3);
 			std::string wynik = sc.GetTekstZaszyfrowany();
 			std::string oczekiwanaWartosc = "def";
 			Assert::AreEqual(oczekiwanaWartosc, wynik);
 		}
-		TEST_METHOD(NrTestu2)
+
+		TEST_METHOD(Zawijanie)
 		{
 			SzyfrCezara sc("xyz", 3);
 			std::string wynik = sc.GetTekstZaszyfrowany();
 			std::string oczekiwanaWartosc = "abc";
 			Assert::AreEqual(oczekiwanaWartosc, wynik);
 		}
-		TEST_METHOD(NrTestu3)
+
+		TEST_METHOD(Odszyfrowanie)
 		{
 			SzyfrCezara sc("def", -3);
 			std::string wynik = sc.GetTekstZaszyfrowany();
 			std::string oczekiwanaWartosc = "abc";
 			Assert::AreEqual(oczekiwanaWartosc, wynik);
 		}
-		TEST_METHOD(NrTestu4)
+
+		TEST_METHOD(KluczWiekszyNizDlugoscAlfabetu)
 		{
 			SzyfrCezara sc("abc", 29);
 			std::string wynik = sc.GetTekstZaszyfrowany();
 			std::string oczekiwanaWartosc = "def";
 			Assert::AreEqual(oczekiwanaWartosc, wynik);
 		}
-		TEST_METHOD(NrTestu5)
+
+		TEST_METHOD(SpacjaWTekscie)
 		{
 			SzyfrCezara sc("ab cd", 2);
 			std::string wynik = sc.GetTekstZaszyfrowany();
