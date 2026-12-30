@@ -1,0 +1,59 @@
+﻿<Window x:Class="styczen2023.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:styczen2023"
+        mc:Ignorable="d"
+        Title="Dodaj pracownika. 00000000000" Height="450" Width="800"
+        Background="LightSteelBlue">
+    <Grid Margin="30 20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="85*"/>
+            <RowDefinition Height="15*"/>
+        </Grid.RowDefinitions>
+        <!--Dane pracownika i Generowanie hasla-->
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="45*"/>
+                <ColumnDefinition Width="10*" />
+                <ColumnDefinition Width="45*"/>
+            </Grid.ColumnDefinitions>
+            <GroupBox Grid.Column="0" Header="Dane pracownika" FontSize="16">
+                <StackPanel Margin="10 20">
+                    <StackPanel Orientation="Horizontal" Margin="0 0 0 40">
+                        <Label Width="100" Content="Imię" Padding="0"/>
+                        <TextBox x:Name="tBoxImie" Width="180" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 0 0 40">
+                        <Label Width="100" Content="Nazwisko" Padding="0"/>
+                        <TextBox x:Name="tBoxNazwisko" Width="180" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0 0 0 40">
+                        <TextBlock Width="100" Text="Stanowisko"/>
+                        <ComboBox x:Name="comboBoxStanowisko" SelectedIndex="-1" Width="180">
+                            <ComboBoxItem Content="Kierownik" />
+                            <ComboBoxItem Content="Starszy programista" />
+                            <ComboBoxItem Content="Młodszy programista" />
+                            <ComboBoxItem Content="Tester" />
+                        </ComboBox>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+            <GroupBox Grid.Column="2" Header="Generowanie hasła" FontSize="16">
+                <StackPanel Margin="10 20">
+                    <StackPanel Orientation="Horizontal" Margin="0 0 0 30">
+                        <Label Width="100" Content="Ile znaków?" Padding="0"/>
+                        <TextBox x:Name="tboxIleZnakow" Width="180" />
+                    </StackPanel>
+                    <CheckBox x:Name="cbWielkieLitery" Margin="0 0 0 20" Content="Małe i wielkie litery" IsChecked="True" VerticalContentAlignment="Center" />
+                    <CheckBox x:Name="cbCyfry" Margin="0 0 0 20" Content="Cyfry" VerticalContentAlignment="Center" />
+                    <CheckBox x:Name="cbZnakiSpecjalne" Margin="0 0 0 30" Content="Znaki specjalne" VerticalContentAlignment="Center" />
+                    <Button x:Name="btnGenerujHaslo" HorizontalAlignment="Center" Background="SteelBlue" Foreground="White" Content="Generuj hasło" Click="btnGenerujHaslo_Click" />
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+        <!--Zatwierdz button-->
+        <Button x:Name="btnZatwierdz" Grid.Row="1" Background="SteelBlue" Foreground="White" Width="300" VerticalAlignment="Center" Padding="0 7" Content="Zatwierdź" Click="btnZatwierdz_Click" />
+    </Grid>
+</Window>
