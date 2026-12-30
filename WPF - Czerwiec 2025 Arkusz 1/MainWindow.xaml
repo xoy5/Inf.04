@@ -1,0 +1,58 @@
+﻿<Window x:Class="czerwiec2025.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:czerwiec2025"
+        mc:Ignorable="d"
+        Title="Wzorknik kolorów RGB. Wykonał 00000000000" Height="450" Width="800"
+        Background="Cornsilk">
+    <Grid Margin="30, 20, 30, 20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="15*"/>
+            <RowDefinition Height="10*"/>
+            <RowDefinition Height="15*"/>
+            <RowDefinition Height="15*"/>
+            <RowDefinition Height="15*"/>
+            <RowDefinition Height="15*"/>
+            <RowDefinition Height="15*"/>
+        </Grid.RowDefinitions>
+
+        <Rectangle x:Name="bigRectangle" Grid.Row="0" Fill="White" />
+        <TextBlock Grid.Row="1" Text="Dobierz kolor suwakami i zapisz przyciskiem:" VerticalAlignment="Bottom"/>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="15*"/>
+                <ColumnDefinition Width="70*"/>
+                <ColumnDefinition Width="15*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" TextAlignment="Center" VerticalAlignment="Center" Text="R" />
+            <Slider x:Name="sliderR" Grid.Column="1" VerticalAlignment="Center" Maximum="255" Value="255" ValueChanged="slider_ValueChanged" />
+            <TextBlock x:Name="tbR" Grid.Column="2" TextAlignment="Center" VerticalAlignment="Center" Text="255" />
+        </Grid>
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="15*"/>
+                <ColumnDefinition Width="70*"/>
+                <ColumnDefinition Width="15*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" TextAlignment="Center" VerticalAlignment="Center" Text="G" />
+            <Slider x:Name="sliderG" Grid.Column="1" VerticalAlignment="Center" Maximum="255" Value="255" ValueChanged="slider_ValueChanged" />
+            <TextBlock x:Name="tbG" Grid.Column="2" TextAlignment="Center" VerticalAlignment="Center" Text="255" />
+        </Grid>
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="15*"/>
+                <ColumnDefinition Width="70*"/>
+                <ColumnDefinition Width="15*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" TextAlignment="Center" VerticalAlignment="Center" Text="B" />
+            <Slider x:Name="sliderB" Grid.Column="1" VerticalAlignment="Center" Maximum="255" Value="255" ValueChanged="slider_ValueChanged"/>
+            <TextBlock x:Name="tbB" Grid.Column="2" TextAlignment="Center" VerticalAlignment="Center" Text="255" />
+        </Grid>
+        <Button x:Name="btnPobierz" Grid.Row="5" Background="Peru" HorizontalAlignment="Center" VerticalAlignment="Center" Width="200" Padding="0, 8" FontSize="12" Content="Pobierz" Click="btnPobierz_Click"/>
+        <TextBlock x:Name="tbRGB" Grid.Row="6" Background="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" Width="200" Padding="0, 8" FontSize="12" TextAlignment="Center" Text="255, 255, 255" />
+
+    </Grid>
+</Window>
