@@ -1,0 +1,51 @@
+Rzeczy warte powtórzenia: 
+
+Zdjęcia to: Zasób
+Txt to: Zawartość
+
+- Zdjęcia dynamiczna podmiana:
+  imageRodzajPrzesylki.Source = new BitmapImage(new Uri("\\Zdjecia\\pocztowka.png", UriKind.Relative));
+  imageZdjecie.Source = new BitmapImage( new Uri("/Images/" + numer + "-zdjecie.jpg", UriKind.Relative));
+
+- MessageBox:
+  MessageBox.Show("Kod pocztowy powinien się składać z samych cyfr");
+
+- Przycisk z tłem zdjęcia:
+  <Button Grid.Column="0" x:Name="buttonLewyPrzycisk" Height="70" Width="97" Background="Transparent" BorderBrush="Transparent" Click="PoprzedniAlbum" >
+    <Image Source="/Pliki/obraz3.png" />
+  </Button>
+
+- Slider:
+  <Slider x:Name="sliderR" Grid.Column="1" VerticalAlignment="Center" Maximum="255" Value="255" ValueChanged="slider_ValueChanged" />
+
+- Background dynamiczna podmiana:
+  byte r = (byte)sliderR.Value;
+  byte g = (byte)sliderG.Value;
+  byte b = (byte)sliderB.Value;
+
+  tbRGB.Background = new SolidColorBrush(Color.FromRgb(r, g, b));
+
+- W GroupBox od razu Stack trzeba dać
+
+- SaveFileDialog
+  SaveFileDialog saveFileDialog = new SaveFileDialog();
+  saveFileDialog.Filter = "Plik tekstowy | *.txt";
+  if(saveFileDialog.ShowDialog() == true)
+  {
+    System.IO.File.WriteAllText(saveFileDialog.FileName, textBlockTekstZaszyfrowany.Text);
+  }
+
+- Lista rozwijana
+  <ComboBox x:Name="comboBoxStanowisko" SelectedIndex="-1" Width="180">
+    <ComboBoxItem Content="Kierownik" />
+    <ComboBoxItem Content="Starszy programista" />
+    <ComboBoxItem Content="Młodszy programista" />
+    <ComboBoxItem Content="Tester" />
+  </ComboBox>
+
+- Label ma domyślny padding, więc zeruj go najczęściej
+
+- Random
+  Random random = new Random();
+  wygenerowaneHaslo += wielkieLiteryString[random.Next(wielkieLiteryString.Length)];
+  
