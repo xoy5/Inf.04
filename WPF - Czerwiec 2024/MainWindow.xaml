@@ -1,0 +1,39 @@
+﻿<Window x:Class="czerwiec2024wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:czerwiec2024wpf"
+        mc:Ignorable="d"
+        Title="MojeDźwięki, Wykonał: 00000000000" Height="350" Width="1200"
+        Background="SeaGreen">
+    <Grid Margin="20 0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="10*" />
+            <ColumnDefinition Width="22*" />
+            <ColumnDefinition Width="58*" />
+            <ColumnDefinition Width="10*" />
+        </Grid.ColumnDefinitions>
+        <Button Grid.Column="0" x:Name="buttonLewyPrzycisk" Height="70" Width="97" Background="Transparent" BorderBrush="Transparent" Click="PoprzedniAlbum" >
+            <Image Source="/Pliki/obraz3.png" />
+        </Button>
+        <StackPanel Grid.Column="1">
+            <Image Source="/Pliki/obraz.png" Height="220" Margin="30 10 10 30"/>
+            <StackPanel Orientation="Horizontal">
+                <Label x:Name="labelLiczbaPobran" Content="Brak" Width="140" Padding="0" FontSize="20" Foreground="#61D918" VerticalAlignment="Center"/>
+                <Button x:Name="buttonPobierz" Content="Pobierz" FontWeight="Bold" Background="#61D918" FontSize="20" VerticalAlignment="Center" Padding="5 0" Click="PobierzKlikniety" />
+            </StackPanel>
+        </StackPanel>
+        <StackPanel Grid.Column="2" Margin="0 20 0 0">
+            <Label x:Name="labelArtysta" Content="Brak" Foreground="White" FontSize="50" />
+            <Label x:Name="labelNazwaAlbumu" Content="Brak" Foreground="White" FontSize="30" FontStyle="Italic" />
+            <StackPanel Orientation="Horizontal">
+                <Label x:Name="labelLiczbaUtworow" Content="Brak" FontSize="20" Width="150" Foreground="#61D918"/>
+                <Label x:Name="labelRokPowstania" Content="Brak" FontSize="20" Foreground="#61D918"/>
+            </StackPanel>
+        </StackPanel>
+        <Button Grid.Column="3" x:Name="buttonPrawyPrzycisk" Height="70" Width="97" Background="Transparent" BorderBrush="Transparent" Click="NastepnyAlbum" >
+            <Image Source="/Pliki/obraz2.png" />
+        </Button>
+    </Grid>
+</Window>
